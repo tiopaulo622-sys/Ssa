@@ -24,17 +24,17 @@ jobs:
         run: call scripts\build_shaders.cmd
 
       - name: Configure CMake
-        run: cmake -B build -G "Visual Studio 17 2022" -A Win32 -DBUILD_UI_TESTS=ON
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_UI_TESTS=ON
 
       - name: Build
         run: cmake --build build --config Release
 
       - name: Run UI tests
         shell: cmd
-        run: build\Release\overlay_ui_tests.exe
+        run: build\overlay_ui_tests.exe
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: OverlayPanel-Win32
-          path: build\Release\OverlayPanel.exe
+          path: build\OverlayPanel.exe
