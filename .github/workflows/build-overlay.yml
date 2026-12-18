@@ -1,0 +1,40 @@
+name: Build Overlay Panel
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-win32:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+          host_arch: x64
+
+      - name: Build shaders
+        shell: cmd
+        run: call scripts\build_shaders.cmd
+
+      - name: Configure CMake
+        run: cmake -B build -G "Visual Studio 17 2022" -A Win32 -DBUILD_UI_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run UI tests
+        shell: cmd
+        run: build\Release\overlay_ui_tests.exe
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OverlayPanel-Win32
+          path: build\Release\OverlayPanel.exe
