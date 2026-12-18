@@ -12,6 +12,7 @@ struct Entry {
 };
 
 std::vector<Entry> g_entries;
+std::vector<EchoSetting> g_settings;
 std::unordered_map<std::string, size_t> g_index;
 std::vector<uint32_t> g_buffer;
 bool g_initialized = false;
@@ -20,12 +21,14 @@ bool g_preview = true;
 void seedDefaults() {
     if (!g_entries.empty()) return;
     g_entries.reserve(36);
+    g_settings.reserve(36);
     static std::vector<std::string> keys;
     keys.resize(36);
     for (int i = 0; i < 36; ++i) {
         keys[i] = "setting_" + std::to_string(i);
-        Entry e{{keys[i].c_str(), (i % 3 == 0) ? EchoKind::Flag : EchoKind::Range, 0.0, 100.0}, 0.0};
-        g_entries.push_back(e);
+        EchoSetting meta{keys[i].c_str(), (i % 3 == 0) ? EchoKind::Flag : EchoKind::Range, 0.0, 100.0};
+        g_entries.push_back(Entry{meta, 0.0});
+        g_settings.push_back(meta);
         g_index[keys[i]] = static_cast<size_t>(i);
     }
 }
@@ -34,8 +37,8 @@ void seedDefaults() {
 extern "C" {
 const EchoSetting* echoSettings(size_t* count) {
     seedDefaults();
-    if (count) *count = g_entries.size();
-    return g_entries.data();
+    if (count) *count = g_settings.size();
+    return g_settings.data();
 }
 
 double echoRead(const char* key) {
