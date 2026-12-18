@@ -1,5 +1,5 @@
-#include "../include/echo_ui_api.h"
 #include "gdiplus_guard.h"
+#include "../include/echo_ui_api.h"
 #include <cassert>
 #include <cmath>
 #include <cstdio>
