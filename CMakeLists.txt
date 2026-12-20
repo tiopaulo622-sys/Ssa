@@ -56,6 +56,10 @@ target_link_libraries(OverlayPanel PRIVATE
     d3dcompiler
 )
 
+if(MSVC)
+    target_link_options(OverlayPanel PRIVATE "/MANIFEST:NO")
+endif()
+
 option(BUILD_UI_TESTS "Build UI integration tests" ON)
 if(BUILD_UI_TESTS)
     add_executable(overlay_ui_tests
@@ -69,5 +73,6 @@ if(BUILD_UI_TESTS)
     target_link_libraries(overlay_ui_tests PRIVATE
         imgui_core
         gdiplus
+        ole32
     )
 endif()
