@@ -1,6 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
+#include <d3dcommon.h>
 #include <d3d11.h>
 #include <dxgi.h>
 #include <wrl/client.h>
@@ -39,7 +40,7 @@ bool CreateDeviceAndSwapChain(HWND hwnd, ComPtr<ID3D11Device>& device,
     D3D_FEATURE_LEVEL level{};
     HRESULT hr = D3D11CreateDeviceAndSwapChain(
         nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, flags,
-        nullptr, 0, D3D_SDK_VERSION, &sd,
+        nullptr, 0, D3D11_SDK_VERSION, &sd,
         swapChain.GetAddressOf(), device.GetAddressOf(), &level, context.GetAddressOf());
     return SUCCEEDED(hr);
 }
