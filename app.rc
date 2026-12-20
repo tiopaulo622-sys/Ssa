@@ -1,7 +1,6 @@
 #include <winver.h>
 
 1 24 "app.manifest"
-1 ICON "crosshair.ico"
 
 1 VERSIONINFO
 FILEVERSION     1,6,4,0
@@ -18,12 +17,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "Community"
             VALUE "FileDescription",  "Overlay Panel"
-            VALUE "FileVersion",      "1.6.4.0"
+            VALUE "FileVersion",      "1,6,4,0"
             VALUE "InternalName",     "OverlayPanel"
             VALUE "LegalCopyright",   "See LICENSE and THIRD_PARTY_NOTICES.md"
             VALUE "OriginalFilename", "OverlayPanel.exe"
             VALUE "ProductName",      "Overlay Panel"
-            VALUE "ProductVersion",   "1.6.4.0"
+            VALUE "ProductVersion",   "1,6,4,0"
             VALUE "Comments",         "Lightweight on-screen overlay panel."
         END
     END
